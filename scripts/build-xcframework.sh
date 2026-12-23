@@ -20,7 +20,7 @@ sed -i '' 's/\.library(name: "SinchChatSDK", targets:/.library(name: "SinchChatS
 grep -q 'type: .dynamic' "$PKG/Package.swift" || { echo "failed to patch Package.swift"; exit 1; }
 
 # Library evolution (module stability) only for the SDK target: some dependencies don't compile with it.
-perl -0pi -e 's/\.process\("record\.wav"\)\]/.process("record.wav")],\n swiftSettings: [.unsafeFlags(["-enable-library-evolution"])]/' "$PKG/Package.swift"
+perl -0pi -e 's/\.copy\("PrivacyInfo\.xcprivacy"\)\]/.copy("PrivacyInfo.xcprivacy")],\n swiftSettings: [.unsafeFlags(["-enable-library-evolution"])]/' "$PKG/Package.swift"
 grep -q 'enable-library-evolution' "$PKG/Package.swift" || { echo "failed to patch Package.swift"; exit 1; }
 
 # Keep dependency modules (gRPC, SwiftProtobuf) out of the public module interface, so consumers
@@ -58,7 +58,8 @@ assemble() { # $1 = archive name, $2 = SPM products dir name, $3 = swiftinterfac
   done
   cp "$GEN"/GeneratedModuleMaps-*/"$NAME-Swift.h" "$FW/Headers/"
   printf 'framework module %s {\n  header "%s-Swift.h"\n  export *\n}\n' "$NAME" "$NAME" > "$FW/Modules/module.modulemap"
-  cp -R "$PROD/${NAME}_${NAME}.bundle" "$FW/"
+  cp -RL "$PROD/${NAME}_${NAME}.bundle" "$FW/"
+  mv "$FW/${NAME}_${NAME}.bundle/PrivacyInfo.xcprivacy" "$FW/PrivacyInfo.xcprivacy"
 }
 assemble ios Release-iphoneos
 assemble ios-sim Release-iphonesimulator

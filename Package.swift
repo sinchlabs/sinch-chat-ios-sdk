@@ -14,7 +14,7 @@ let package = Package.init(
     ],
     dependencies: [
         // Local during development.
-        .package(url: "https://github.com/sinchlabs/sinch-push-ios-sdk.git", from: "1.1.1"),
+        .package(url: "https://github.com/sinchlabs/sinch-push-ios-sdk.git", from: "1.3.1"),
         .package(url: "https://github.com/grpc/grpc-swift-2.git", from: "2.4.0"),
         .package(url: "https://github.com/grpc/grpc-swift-protobuf.git", from: "2.4.0"),
         .package(url: "https://github.com/grpc/grpc-swift-nio-transport.git", from: "2.4.0"),
@@ -38,7 +38,8 @@ let package = Package.init(
                             .product(name: "Kingfisher", package: "Kingfisher")
                         ],
                         resources: [
-                            .process("record.wav")]
+                            .process("record.wav"),
+                            .copy("PrivacyInfo.xcprivacy")]
                     ),
         .testTarget(
             name: "SinchChatSDKTests",

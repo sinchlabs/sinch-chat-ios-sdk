@@ -3,6 +3,12 @@
 SDK changes that affect host developers. The newest section is synced to the public mirror
 ([sinch-chat-ios-sdk](https://github.com/sinchlabs/sinch-chat-ios-sdk)) at release time.
 
+## 2.2.2
+
+- Includes the Apple privacy manifest in the Swift package and in both slices of the
+  CocoaPods XCFramework.
+- Updates the Push SDK dependency to 1.3.1 for the app and notification extension manifests.
+
 ## 2.2.1
 
 ### Fixed
